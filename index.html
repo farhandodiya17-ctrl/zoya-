@@ -1,0 +1,1394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>ZOYA TAWA FRY — Authentic Tawa Flavours</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,500&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   ZOYA TAWA FRY — Design tokens
+   ========================================================= */
+:root{
+  --char:#120E0B;
+  --panel:#1C1611;
+  --panel-2:#251C15;
+  --panel-3:#2C221A;
+  --gold:#E8B054;
+  --gold-soft:#F4D599;
+  --orange:#E85D2C;
+  --red:#C41E3A;
+  --cream:#F5ECDC;
+  --muted:#B7A78C;
+  --muted-2:#8A7C68;
+  --border:rgba(232,176,84,0.16);
+  --border-strong:rgba(232,176,84,0.35);
+  --shadow:0 20px 50px rgba(0,0,0,0.5);
+  --radius:18px;
+  --radius-sm:10px;
+  --veg:#4CAF50;
+  --nonveg:#C41E3A;
+  font-size:16px;
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--char);
+  color:var(--cream);
+  font-family:'Poppins',sans-serif;
+  font-weight:400;
+  overflow-x:hidden;
+}
+img,svg{display:block; max-width:100%;}
+button{font-family:inherit; cursor:pointer; border:none; background:none; color:inherit;}
+input,textarea{font-family:inherit;}
+a{color:inherit; text-decoration:none;}
+::selection{background:var(--orange); color:#fff;}
+.eyebrow{
+  font-size:0.72rem; letter-spacing:0.22em; text-transform:uppercase;
+  color:var(--gold); font-weight:600; display:flex; align-items:center; gap:10px;
+}
+.eyebrow::before{content:""; width:22px; height:2px; background:var(--orange); display:inline-block;}
+h1,h2,h3,.display{
+  font-family:'Anton',sans-serif; font-weight:400; letter-spacing:0.01em; line-height:1.02;
+  text-transform:uppercase;
+}
+.section{padding:88px 6vw;}
+@media(max-width:768px){ .section{padding:56px 6vw;} }
+.section-head{display:flex; flex-direction:column; gap:14px; margin-bottom:40px; max-width:640px;}
+.section-head h2{font-size:clamp(2.1rem,4.5vw,3.2rem); color:var(--cream);}
+.section-head p{color:var(--muted); font-size:1rem; line-height:1.6;}
+.container{max-width:1320px; margin:0 auto;}
+
+.grill-divider{
+  height:34px; width:100%;
+  background-image:repeating-linear-gradient(115deg, rgba(232,176,84,0.10) 0 2px, transparent 2px 26px);
+  opacity:0.8;
+}
+
+/* =========================================================
+   NAV
+   ========================================================= */
+.navbar{
+  position:sticky; top:0; z-index:60;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:16px 6vw; background:rgba(18,14,11,0.86);
+  backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--border);
+}
+.logo{display:flex; align-items:center; gap:12px;}
+.logo-mark{width:44px; height:44px; flex-shrink:0;}
+.logo-text{font-family:'Anton',sans-serif; font-size:1.25rem; letter-spacing:0.03em; line-height:1;}
+.logo-text span{display:block; font-family:'Poppins',sans-serif; font-size:0.55rem; letter-spacing:0.32em; color:var(--gold); font-weight:600; margin-top:3px;}
+.nav-links{display:flex; gap:30px; align-items:center;}
+.nav-links a{font-size:0.86rem; font-weight:500; color:var(--muted); transition:color 0.2s;}
+.nav-links a:hover{color:var(--gold);}
+.nav-actions{display:flex; align-items:center; gap:14px;}
+.icon-btn{
+  width:42px; height:42px; border-radius:50%; border:1px solid var(--border);
+  display:flex; align-items:center; justify-content:center; position:relative;
+  background:var(--panel); transition:border-color .2s, transform .2s;
+}
+.icon-btn:hover{border-color:var(--border-strong); transform:translateY(-1px);}
+.icon-btn svg{width:19px; height:19px; stroke:var(--cream);}
+.cart-badge{
+  position:absolute; top:-6px; right:-6px; background:var(--orange); color:#fff;
+  font-size:0.66rem; font-weight:700; min-width:18px; height:18px; border-radius:9px;
+  display:flex; align-items:center; justify-content:center; padding:0 4px; border:2px solid var(--char);
+}
+.search-wrap{position:relative; display:flex; align-items:center;}
+.search-input{
+  width:0; opacity:0; padding:0; border:none; background:var(--panel); color:var(--cream);
+  height:42px; border-radius:21px; transition:width .28s ease, opacity .2s ease, padding .2s;
+  font-size:0.86rem;
+}
+.search-wrap.open .search-input{width:220px; opacity:1; padding:0 16px;}
+
+/* category pill nav */
+.cat-nav{
+  position:sticky; top:74px; z-index:55;
+  background:rgba(18,14,11,0.92); backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--border);
+  padding:14px 0;
+}
+.cat-scroll{
+  display:flex; gap:10px; overflow-x:auto; padding:0 6vw; scrollbar-width:none;
+}
+.cat-scroll::-webkit-scrollbar{display:none;}
+.cat-pill{
+  flex:0 0 auto; padding:10px 18px; border-radius:24px; border:1px solid var(--border);
+  font-size:0.82rem; font-weight:600; color:var(--muted); white-space:nowrap;
+  background:var(--panel); transition:all .2s; display:flex; align-items:center; gap:8px;
+}
+.cat-pill svg{width:15px; height:15px; stroke:currentColor; fill:none;}
+.cat-pill:hover{color:var(--gold-soft); border-color:var(--border-strong);}
+.cat-pill.active{background:linear-gradient(135deg,var(--orange),var(--red)); color:#fff; border-color:transparent;}
+
+/* =========================================================
+   HERO
+   ========================================================= */
+.hero{
+  position:relative; min-height:92vh; display:flex; align-items:center; justify-content:center;
+  text-align:center; padding:120px 6vw 90px; overflow:hidden;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(196,30,58,0.20), transparent 60%),
+    radial-gradient(ellipse 60% 50% at 15% 100%, rgba(232,93,44,0.16), transparent 60%),
+    var(--char);
+}
+.ember{position:absolute; border-radius:50%; background:radial-gradient(circle,var(--gold-soft),var(--orange) 60%,transparent 75%);
+  opacity:0.75; filter:blur(0.5px); animation:rise linear infinite;}
+@keyframes rise{
+  0%{transform:translateY(0) translateX(0) scale(1); opacity:0;}
+  10%{opacity:0.85;}
+  100%{transform:translateY(-620px) translateX(var(--drift,20px)) scale(0.3); opacity:0;}
+}
+.hero-inner{position:relative; z-index:3; display:flex; flex-direction:column; align-items:center; gap:26px; max-width:880px;}
+.hero-tawa{width:120px; height:120px; margin-bottom:6px; animation:sizzle 3.4s ease-in-out infinite;}
+@keyframes sizzle{0%,100%{transform:scale(1) rotate(0deg);} 50%{transform:scale(1.03) rotate(-1.5deg);}}
+.hero h1{
+  font-size:clamp(3.1rem,10vw,7rem); line-height:0.94;
+  background:linear-gradient(180deg,#fff 0%, var(--gold-soft) 55%, var(--orange) 100%);
+  -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 8px 30px rgba(232,93,44,0.25));
+}
+.hero .tagline{
+  font-family:'Poppins',sans-serif; font-style:italic; font-weight:500; color:var(--cream);
+  font-size:clamp(1.05rem,2vw,1.4rem); opacity:0.92; letter-spacing:0.01em;
+}
+.hero-sub{color:var(--muted); max-width:520px; font-size:0.98rem; line-height:1.7;}
+.cta-row{display:flex; gap:16px; margin-top:10px; flex-wrap:wrap; justify-content:center;}
+.btn{
+  padding:16px 32px; border-radius:30px; font-weight:700; font-size:0.92rem;
+  display:inline-flex; align-items:center; gap:10px; transition:transform .2s, box-shadow .2s, filter .2s;
+  letter-spacing:0.01em;
+}
+.btn-primary{background:linear-gradient(135deg,var(--orange),var(--red)); color:#fff; box-shadow:0 12px 30px rgba(196,30,58,0.35);}
+.btn-primary:hover{transform:translateY(-3px); filter:brightness(1.08);}
+.btn-ghost{border:1.5px solid var(--border-strong); color:var(--cream); background:rgba(245,236,220,0.03);}
+.btn-ghost:hover{border-color:var(--gold); color:var(--gold-soft); transform:translateY(-3px);}
+.scroll-cue{position:absolute; bottom:26px; left:50%; transform:translateX(-50%); z-index:3;
+  display:flex; flex-direction:column; align-items:center; gap:8px; color:var(--muted-2); font-size:0.68rem; letter-spacing:0.2em;}
+.scroll-cue .line{width:1px; height:34px; background:linear-gradient(var(--gold),transparent); animation:pulse 1.8s ease-in-out infinite;}
+@keyframes pulse{0%,100%{opacity:0.3;} 50%{opacity:1;}}
+
+/* =========================================================
+   HIGHLIGHTS (5 items)
+   ========================================================= */
+.highlights{display:grid; grid-template-columns:repeat(5,1fr); gap:18px;}
+@media(max-width:1080px){.highlights{grid-template-columns:repeat(3,1fr);}}
+@media(max-width:640px){.highlights{grid-template-columns:repeat(2,1fr);}}
+.highlight-card{
+  background:var(--panel); border:1px solid var(--border); border-radius:var(--radius);
+  padding:26px 18px; text-align:center; transition:transform .25s, border-color .25s;
+}
+.highlight-card:hover{transform:translateY(-6px); border-color:var(--border-strong);}
+.highlight-card .hi-icon{
+  width:52px; height:52px; margin:0 auto 14px; border-radius:50%;
+  background:linear-gradient(135deg,rgba(232,176,84,0.18),rgba(196,30,58,0.14));
+  display:flex; align-items:center; justify-content:center;
+}
+.highlight-card .hi-icon svg{width:24px; height:24px; stroke:var(--gold); fill:none;}
+.highlight-card h3{font-family:'Poppins',sans-serif; font-weight:700; text-transform:none; font-size:0.94rem; margin-bottom:6px; letter-spacing:0;}
+.highlight-card p{color:var(--muted); font-size:0.78rem; line-height:1.5;}
+
+/* =========================================================
+   EXPLORE MENU TILES
+   ========================================================= */
+.explore-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:18px;}
+@media(max-width:900px){.explore-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:560px){.explore-grid{grid-template-columns:1fr;}}
+.explore-tile{
+  display:flex; align-items:center; gap:16px; background:var(--panel); border:1px solid var(--border);
+  border-radius:16px; padding:20px; transition:transform .22s, border-color .22s;
+}
+.explore-tile:hover{transform:translateY(-4px); border-color:var(--border-strong);}
+.explore-tile .et-icon{
+  width:50px; height:50px; border-radius:12px; flex-shrink:0; display:flex; align-items:center; justify-content:center;
+  background:linear-gradient(135deg,rgba(232,93,44,0.22),rgba(196,30,58,0.18)); border:1px solid var(--border-strong);
+}
+.explore-tile .et-icon svg{width:23px; height:23px; stroke:var(--gold-soft); fill:none;}
+.explore-tile .et-info{flex:1; text-align:left;}
+.explore-tile .et-info h4{font-family:'Poppins',sans-serif; font-weight:700; font-size:0.94rem; text-transform:none;}
+.explore-tile .et-info span{color:var(--muted-2); font-size:0.76rem;}
+.explore-tile .et-arrow{width:16px; height:16px; stroke:var(--muted-2); flex-shrink:0;}
+
+/* =========================================================
+   HORIZONTAL RAIL
+   ========================================================= */
+.rail{display:flex; gap:20px; overflow-x:auto; padding:6px 6vw 26px; scroll-snap-type:x mandatory;}
+.rail::-webkit-scrollbar{height:6px;}
+.rail::-webkit-scrollbar-thumb{background:var(--border-strong); border-radius:6px;}
+.rail .card{flex:0 0 270px; scroll-snap-align:start;}
+
+/* =========================================================
+   FOOD CARD
+   ========================================================= */
+.grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(270px,1fr)); gap:22px;}
+.card{
+  background:var(--panel); border:1px solid var(--border); border-radius:var(--radius);
+  overflow:hidden; display:flex; flex-direction:column; position:relative;
+  transition:transform .25s, border-color .25s, box-shadow .25s;
+}
+.card:hover{transform:translateY(-5px); border-color:var(--border-strong); box-shadow:var(--shadow);}
+.card-media{
+  position:relative; height:158px; display:flex; align-items:center; justify-content:center;
+  background:var(--grad, linear-gradient(135deg,#3a281c,#241812));
+  overflow:hidden;
+}
+.card-media::before{
+  content:""; position:absolute; inset:0;
+  background-image:repeating-linear-gradient(120deg, rgba(0,0,0,0.16) 0 3px, transparent 3px 30px);
+  mix-blend-mode:multiply;
+}
+.card-media svg{width:56px; height:56px; stroke:rgba(255,255,255,0.92); fill:none; position:relative; z-index:2; filter:drop-shadow(0 4px 10px rgba(0,0,0,0.35));}
+.badge-stack{position:absolute; top:10px; left:10px; z-index:3; display:flex; flex-direction:column; gap:6px; align-items:flex-start;}
+.badge{
+  padding:5px 11px; border-radius:20px;
+  font-size:0.6rem; font-weight:700; letter-spacing:0.05em; text-transform:uppercase;
+  display:flex; align-items:center; gap:5px;
+}
+.badge.bestseller{background:var(--gold); color:#2b1c08;}
+.badge.popular{background:rgba(20,14,10,0.8); color:var(--gold-soft); border:1px solid var(--border-strong);}
+.badge.value{background:linear-gradient(135deg,var(--orange),var(--red)); color:#fff;}
+.badge.saver{background:var(--cream); color:#2b1c08;}
+.veg-indicator{
+  position:absolute; top:10px; right:10px; z-index:3; width:19px; height:19px; border-radius:4px;
+  border:2px solid; display:flex; align-items:center; justify-content:center; background:rgba(18,14,11,0.7);
+}
+.veg-indicator.nonveg{border-color:var(--nonveg);}
+.veg-indicator.veg{border-color:var(--veg);}
+.veg-indicator span{width:8px; height:8px; border-radius:50%;}
+.veg-indicator.nonveg span{background:var(--nonveg);}
+.veg-indicator.veg span{background:var(--veg);}
+.card-body{padding:16px 16px 18px; display:flex; flex-direction:column; gap:8px; flex:1;}
+.card-title{font-family:'Poppins',sans-serif; font-weight:700; font-size:0.98rem; letter-spacing:0; text-transform:none; line-height:1.3;}
+.card-desc{color:var(--muted); font-size:0.79rem; line-height:1.55; flex:1;}
+.card-addons{font-size:0.72rem; color:var(--muted-2); display:flex; align-items:center; gap:6px;}
+.card-addons svg{width:12px; height:12px; stroke:var(--gold);}
+.card-footer{display:flex; align-items:center; justify-content:space-between; margin-top:6px; gap:8px;}
+.price{font-family:'Anton',sans-serif; font-size:1.15rem; color:var(--gold-soft);}
+.price small{font-family:'Poppins',sans-serif; font-size:0.65rem; color:var(--muted-2); font-weight:500; text-transform:none;}
+.add-btn{
+  background:linear-gradient(135deg,var(--orange),var(--red)); color:#fff; font-weight:700;
+  font-size:0.76rem; padding:9px 16px; border-radius:20px; letter-spacing:0.02em;
+  display:flex; align-items:center; gap:6px; transition:filter .2s, transform .15s;
+}
+.add-btn:hover{filter:brightness(1.1);}
+.add-btn:active{transform:scale(0.96);}
+.qty-stepper{
+  display:flex; align-items:center; gap:0; background:var(--panel-3); border-radius:20px; overflow:hidden;
+  border:1px solid var(--border-strong);
+}
+.qty-stepper button{width:30px; height:30px; font-size:1rem; font-weight:700; color:var(--gold-soft); display:flex; align-items:center; justify-content:center;}
+.qty-stepper button:hover{background:rgba(232,176,84,0.12);}
+.qty-stepper .qty-val{min-width:22px; text-align:center; font-weight:700; font-size:0.85rem;}
+
+.combo-card{border-color:var(--border-strong); background:linear-gradient(180deg,var(--panel-2),var(--panel));}
+.combo-card .card-media{height:150px;}
+.combo-includes{display:flex; flex-wrap:wrap; gap:6px; margin-top:2px;}
+.combo-includes span{
+  font-size:0.66rem; background:rgba(232,176,84,0.10); border:1px solid var(--border);
+  padding:3px 9px; border-radius:12px; color:var(--muted);
+}
+.strike{text-decoration:line-through; color:var(--muted-2); font-size:0.78rem; font-weight:500; margin-right:6px;}
+
+.menu-toolbar{display:flex; gap:14px; align-items:center; margin-bottom:30px; flex-wrap:wrap;}
+.menu-search{
+  flex:1; min-width:220px; display:flex; align-items:center; gap:10px; background:var(--panel);
+  border:1px solid var(--border); border-radius:26px; padding:12px 20px;
+}
+.menu-search svg{width:17px; height:17px; stroke:var(--muted); flex-shrink:0;}
+.menu-search input{background:none; border:none; color:var(--cream); width:100%; font-size:0.9rem; outline:none;}
+.menu-search input::placeholder{color:var(--muted-2);}
+.result-count{color:var(--muted-2); font-size:0.8rem; white-space:nowrap;}
+.empty-state{text-align:center; padding:60px 20px; color:var(--muted);}
+.empty-state svg{width:52px; height:52px; stroke:var(--muted-2); margin:0 auto 16px;}
+
+.menu-cat-block{margin-bottom:52px;}
+.menu-cat-head{display:flex; align-items:center; gap:14px; margin-bottom:22px;}
+.menu-cat-head .cat-icon{width:38px; height:38px; border-radius:10px; background:var(--panel-3); display:flex; align-items:center; justify-content:center; border:1px solid var(--border-strong);}
+.menu-cat-head .cat-icon svg{width:19px; height:19px; stroke:var(--gold); fill:none;}
+.menu-cat-head h3{font-size:1.35rem; color:var(--cream); letter-spacing:0.01em;}
+.menu-cat-head .count{color:var(--muted-2); font-size:0.78rem; font-family:'Poppins',sans-serif; text-transform:none;}
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+footer{background:var(--panel); border-top:1px solid var(--border); padding:60px 6vw 30px;}
+.foot-grid{display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:40px; max-width:1320px; margin:0 auto;}
+@media(max-width:768px){.foot-grid{grid-template-columns:1fr 1fr; gap:30px;}}
+.foot-grid h4{font-family:'Poppins',sans-serif; text-transform:none; font-size:0.92rem; font-weight:700; margin-bottom:14px; color:var(--gold-soft);}
+.foot-grid p, .foot-grid li{color:var(--muted); font-size:0.84rem; line-height:2;}
+.foot-grid ul{list-style:none;}
+.foot-bottom{text-align:center; color:var(--muted-2); font-size:0.76rem; margin-top:40px; padding-top:24px; border-top:1px solid var(--border);}
+
+/* =========================================================
+   STICKY MOBILE CART BUTTON
+   ========================================================= */
+.mobile-cart-btn{
+  position:fixed; bottom:20px; left:5vw; right:5vw; z-index:70; display:none;
+  background:linear-gradient(135deg,var(--orange),var(--red)); border-radius:30px;
+  padding:15px 22px; align-items:center; justify-content:space-between; box-shadow:0 14px 34px rgba(196,30,58,0.45);
+  transform:translateY(120px); transition:transform .3s ease;
+}
+.mobile-cart-btn.show{transform:translateY(0);}
+.mobile-cart-btn .mc-left{display:flex; align-items:center; gap:10px; color:#fff; font-weight:700; font-size:0.86rem;}
+.mobile-cart-btn .mc-count{background:rgba(255,255,255,0.25); border-radius:50%; width:24px; height:24px; display:flex; align-items:center; justify-content:center; font-size:0.75rem;}
+.mobile-cart-btn .mc-right{color:#fff; font-weight:700; font-size:0.9rem; display:flex; align-items:center; gap:8px;}
+@media(max-width:760px){.mobile-cart-btn{display:flex;}}
+
+/* =========================================================
+   CART DRAWER
+   ========================================================= */
+.overlay-bg{
+  position:fixed; inset:0; background:rgba(8,6,4,0.6); backdrop-filter:blur(3px); z-index:90;
+  opacity:0; pointer-events:none; transition:opacity .3s;
+}
+.overlay-bg.show{opacity:1; pointer-events:auto;}
+.drawer{
+  position:fixed; top:0; right:0; height:100%; width:min(420px,92vw); background:var(--panel);
+  z-index:95; transform:translateX(100%); transition:transform .35s cubic-bezier(.2,.8,.2,1);
+  display:flex; flex-direction:column; border-left:1px solid var(--border-strong);
+}
+.drawer.open{transform:translateX(0);}
+.drawer-head{display:flex; align-items:center; justify-content:space-between; padding:20px 22px; border-bottom:1px solid var(--border);}
+.drawer-head h3{font-size:1.3rem;}
+.close-btn{width:36px; height:36px; border-radius:50%; background:var(--panel-3); display:flex; align-items:center; justify-content:center;}
+.close-btn svg{width:16px; height:16px; stroke:var(--cream);}
+.drawer-body{flex:1; overflow-y:auto; padding:18px 22px;}
+.cart-item{display:flex; gap:14px; padding:16px 0; border-bottom:1px solid var(--border);}
+.cart-item-media{width:64px; height:64px; border-radius:12px; flex-shrink:0; display:flex; align-items:center; justify-content:center; background:var(--grad,#2a1c14);}
+.cart-item-media svg{width:28px; height:28px; stroke:#fff; fill:none;}
+.cart-item-info{flex:1; display:flex; flex-direction:column; gap:6px;}
+.cart-item-info .ci-name{font-weight:600; font-size:0.88rem;}
+.cart-item-info .ci-price{color:var(--gold-soft); font-weight:700; font-size:0.85rem;}
+.cart-item-actions{display:flex; align-items:center; justify-content:space-between; margin-top:2px;}
+.remove-link{color:var(--muted-2); font-size:0.72rem; text-decoration:underline; text-underline-offset:2px;}
+.remove-link:hover{color:var(--red);}
+.cart-empty{text-align:center; padding:60px 10px; color:var(--muted);}
+.cart-empty svg{width:60px; height:60px; stroke:var(--muted-2); margin:0 auto 18px;}
+.note-field{margin-top:16px;}
+.note-field label{font-size:0.78rem; color:var(--muted); font-weight:600; display:block; margin-bottom:7px;}
+.note-field textarea{
+  width:100%; background:var(--panel-3); border:1px solid var(--border); border-radius:12px; padding:11px 13px;
+  color:var(--cream); font-size:0.83rem; outline:none; resize:none; transition:border-color .2s;
+}
+.note-field textarea:focus{border-color:var(--gold);}
+.drawer-foot{border-top:1px solid var(--border); padding:20px 22px 26px; display:flex; flex-direction:column; gap:10px;}
+.summary-row{display:flex; justify-content:space-between; font-size:0.87rem; color:var(--muted);}
+.summary-row.total{color:var(--cream); font-weight:700; font-size:1.05rem; padding-top:8px; border-top:1px dashed var(--border);}
+.checkout-btn{width:100%; padding:15px; border-radius:26px; background:linear-gradient(135deg,var(--orange),var(--red)); color:#fff; font-weight:700; font-size:0.95rem; margin-top:6px;}
+.checkout-btn:disabled{opacity:0.4; cursor:not-allowed;}
+
+/* =========================================================
+   MODAL
+   ========================================================= */
+.modal-wrap{
+  position:fixed; inset:0; z-index:100; display:flex; align-items:center; justify-content:center;
+  padding:20px; opacity:0; pointer-events:none; transition:opacity .3s;
+}
+.modal-wrap.show{opacity:1; pointer-events:auto;}
+.modal{
+  background:var(--panel); border:1px solid var(--border-strong); border-radius:24px;
+  width:100%; max-width:480px; max-height:90vh; overflow-y:auto; padding:32px 28px;
+  transform:scale(0.94) translateY(10px); transition:transform .3s;
+  box-shadow:0 30px 80px rgba(0,0,0,0.6);
+}
+.modal-wrap.show .modal{transform:scale(1) translateY(0);}
+.modal h3{font-size:1.5rem; margin-bottom:6px;}
+.modal .sub{color:var(--muted); font-size:0.85rem; margin-bottom:22px;}
+.field{margin-bottom:16px; display:flex; flex-direction:column; gap:7px;}
+.field label{font-size:0.78rem; color:var(--muted); font-weight:600;}
+.field input, .field textarea{
+  background:var(--panel-3); border:1px solid var(--border); border-radius:12px; padding:12px 14px;
+  color:var(--cream); font-size:0.9rem; outline:none; transition:border-color .2s; resize:none;
+}
+.field input:focus, .field textarea:focus{border-color:var(--gold);}
+.field .err{color:var(--red); font-size:0.72rem; display:none;}
+.field.invalid input, .field.invalid textarea{border-color:var(--red);}
+.field.invalid .err{display:block;}
+.order-summary-box{background:var(--panel-3); border-radius:14px; padding:14px 16px; margin:18px 0; font-size:0.85rem;}
+.order-summary-box .summary-row{margin-bottom:6px;}
+.order-note-preview{background:var(--panel-3); border-radius:14px; padding:12px 16px; margin-bottom:18px; font-size:0.8rem; color:var(--muted);}
+.order-note-preview b{color:var(--cream);}
+
+.confirm-icon{width:74px; height:74px; margin:0 auto 18px; border-radius:50%; background:linear-gradient(135deg,var(--orange),var(--red)); display:flex; align-items:center; justify-content:center; animation:pop .4s cubic-bezier(.2,1.4,.5,1);}
+@keyframes pop{0%{transform:scale(0);} 100%{transform:scale(1);}}
+.confirm-icon svg{width:34px; height:34px; stroke:#fff; fill:none; stroke-width:3;}
+.confirm-order-id{text-align:center; font-family:'Anton',sans-serif; font-size:1.6rem; color:var(--gold-soft); margin:6px 0 4px;}
+.track-track{position:relative; margin:32px 6px 10px;}
+.track-line{position:absolute; top:15px; left:0; right:0; height:3px; background:var(--panel-3); border-radius:3px;}
+.track-line-fill{position:absolute; top:0; left:0; height:100%; background:linear-gradient(90deg,var(--orange),var(--gold)); border-radius:3px; width:0%; transition:width .6s ease;}
+.track-steps{display:flex; justify-content:space-between; position:relative; z-index:2;}
+.track-step{display:flex; flex-direction:column; align-items:center; gap:8px; width:25%;}
+.track-dot{width:32px; height:32px; border-radius:50%; background:var(--panel-3); border:2px solid var(--border-strong); display:flex; align-items:center; justify-content:center; transition:all .3s;}
+.track-dot svg{width:14px; height:14px; stroke:var(--muted-2); opacity:0;}
+.track-step.done .track-dot{background:var(--gold); border-color:var(--gold);}
+.track-step.done .track-dot svg{stroke:#2b1c08; opacity:1;}
+.track-step.active .track-dot{border-color:var(--orange); box-shadow:0 0 0 5px rgba(232,93,44,0.18); animation:blink 1.4s infinite;}
+@keyframes blink{0%,100%{box-shadow:0 0 0 5px rgba(232,93,44,0.18);} 50%{box-shadow:0 0 0 9px rgba(232,93,44,0.05);}}
+.track-step span{font-size:0.65rem; color:var(--muted-2); text-align:center; font-weight:600; letter-spacing:0.01em;}
+.track-step.done span, .track-step.active span{color:var(--gold-soft);}
+.eta-box{text-align:center; margin-top:22px; color:var(--muted); font-size:0.85rem;}
+.eta-box b{color:var(--cream);}
+
+.toast{
+  position:fixed; bottom:96px; left:50%; transform:translateX(-50%) translateY(20px); z-index:110;
+  background:var(--panel-3); border:1px solid var(--border-strong); color:var(--cream);
+  padding:13px 22px; border-radius:26px; font-size:0.85rem; display:flex; align-items:center; gap:10px;
+  opacity:0; pointer-events:none; transition:opacity .3s, transform .3s; box-shadow:var(--shadow);
+}
+.toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
+.toast svg{width:16px; height:16px; stroke:var(--gold);}
+
+.track-fab{
+  position:fixed; bottom:20px; right:5vw; z-index:70; background:var(--panel); border:1px solid var(--border-strong);
+  border-radius:30px; padding:12px 20px; display:none; align-items:center; gap:8px; box-shadow:var(--shadow);
+}
+.track-fab.show{display:flex;}
+.track-fab svg{width:16px; height:16px; stroke:var(--gold);}
+.track-fab span{font-size:0.8rem; font-weight:600;}
+
+@media(max-width:900px){
+  .nav-links{display:none;}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<nav class="navbar">
+  <div class="logo">
+    <svg class="logo-mark" viewBox="0 0 60 60" fill="none">
+      <circle cx="30" cy="34" r="20" fill="#241812" stroke="#E8B054" stroke-width="2"/>
+      <circle cx="30" cy="34" r="13" fill="none" stroke="#E85D2C" stroke-width="1.4" opacity="0.7"/>
+      <path d="M20 16c1-3 4-5 4-8M28 14c1-3 4-5 4-8M36 16c1-3 4-5 4-8" stroke="#E8B054" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+    <div class="logo-text">ZOYA TAWA FRY<span>PREMIUM TAWA KITCHEN</span></div>
+  </div>
+  <div class="nav-links">
+    <a href="#bestseller-tikkas">Bestselling Tikkas</a>
+    <a href="#popular-tandoori">Popular Tandoori</a>
+    <a href="#super-saver">Super Saver</a>
+    <a href="#menu">Full Menu</a>
+    <a href="#footer-contact">Visit Us</a>
+  </div>
+  <div class="nav-actions">
+    <div class="search-wrap" id="searchWrap">
+      <input type="text" class="search-input" id="navSearchInput" placeholder="Search dishes...">
+      <button class="icon-btn" id="searchToggle" aria-label="Search">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      </button>
+    </div>
+    <button class="icon-btn" id="cartToggle" aria-label="Cart">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg>
+      <span class="cart-badge" id="cartBadge" style="display:none;">0</span>
+    </button>
+  </div>
+</nav>
+
+<!-- ============ CATEGORY NAV ============ -->
+<div class="cat-nav">
+  <div class="cat-scroll" id="catScroll"></div>
+</div>
+
+<!-- ============ HERO ============ -->
+<header class="hero" id="emberHost">
+  <div class="hero-inner">
+    <svg class="hero-tawa" viewBox="0 0 200 200" fill="none">
+      <circle cx="100" cy="110" r="78" fill="#241812" stroke="#E8B054" stroke-width="3"/>
+      <circle cx="100" cy="110" r="62" fill="none" stroke="#E85D2C" stroke-width="2" opacity="0.6"/>
+      <circle cx="100" cy="110" r="46" fill="none" stroke="#C41E3A" stroke-width="1.6" opacity="0.5"/>
+      <ellipse cx="70" cy="95" rx="10" ry="7" fill="#E8B054" opacity="0.85"/>
+      <ellipse cx="120" cy="118" rx="12" ry="8" fill="#E85D2C" opacity="0.75"/>
+      <ellipse cx="95" cy="132" rx="9" ry="6" fill="#E8B054" opacity="0.6"/>
+      <path d="M60 30c2-6 8-9 8-16M85 24c2-6 8-9 8-16M110 24c2-6 8-9 8-16M135 30c2-6 8-9 8-16" stroke="#E8B054" stroke-width="2.5" stroke-linecap="round" opacity="0.8"/>
+    </svg>
+    <h1>ZOYA<br>TAWA FRY</h1>
+    <p class="tagline">"Authentic Tawa Flavours. Unforgettable Taste."</p>
+    <p class="hero-sub">Sizzling non-vegetarian classics, hand-tossed on the tawa the old-fashioned way — bold spice, char-kissed edges, and recipes worth coming back for.</p>
+    <div class="cta-row">
+      <button class="btn btn-primary" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg>
+        Order Now
+      </button>
+      <button class="btn btn-ghost" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">Explore Menu</button>
+    </div>
+  </div>
+  <div class="scroll-cue"><span>SCROLL</span><span class="line"></span></div>
+</header>
+
+<!-- ============ RESTAURANT HIGHLIGHTS ============ -->
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">Why Zoya</div>
+      <h2>Restaurant Highlights</h2>
+    </div>
+    <div class="highlights">
+      <div class="highlight-card">
+        <div class="hi-icon"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2s4 4 4 9a4 4 0 0 1-8 0c0-1 .5-2 1-3 .3 1 1 1.5 1.5 1 .5-3-1-4.5-1-7 1 1 2.5 0 2.5 0z"/></svg></div>
+        <h3>Fresh Ingredients</h3>
+        <p>Sourced daily, nothing frozen.</p>
+      </div>
+      <div class="highlight-card">
+        <div class="hi-icon"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg></div>
+        <h3>Authentic Tawa Cooking</h3>
+        <p>Slow-fried on a traditional iron tawa.</p>
+      </div>
+      <div class="highlight-card">
+        <div class="hi-icon"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 6.9L21 11l-6.6 2.1L12 20l-2.4-6.9L3 11l6.6-2.1z"/></svg></div>
+        <h3>Premium Taste</h3>
+        <p>House-blended spices, perfected recipes.</p>
+      </div>
+      <div class="highlight-card">
+        <div class="hi-icon"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5c2 2 5.5 2 7.5 0s2-5.5 0-7.5-5.5-2-7.5 0-2 5.5 0 7.5z"/><path d="M4 20l4.5-4.5" stroke-linecap="round"/></svg></div>
+        <h3>Quality Non-Veg Cuisine</h3>
+        <p>Premium cuts, handled with care.</p>
+      </div>
+      <div class="highlight-card">
+        <div class="hi-icon"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+        <h3>Fast Service</h3>
+        <p>Hot food, quickly plated.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="grill-divider"></div>
+
+<!-- ============ SUPER SAVER ============ -->
+<section class="section" id="super-saver" style="background:linear-gradient(180deg,var(--panel-2),var(--char));">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">Combo Deals</div>
+      <h2>Super Saver Meals</h2>
+      <p>A full tawa spread at one unbeatable price.</p>
+    </div>
+    <div class="grid" id="superSaverGrid"></div>
+  </div>
+</section>
+
+<div class="grill-divider"></div>
+
+<!-- ============ BESTSELLING TIKKAS ============ -->
+<section class="section" id="bestseller-tikkas">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">Fan Favourites</div>
+      <h2>Bestselling Tikkas</h2>
+      <p>The tikkas our regulars order on repeat.</p>
+    </div>
+  </div>
+  <div class="rail" id="tikkaRail"></div>
+</section>
+
+<!-- ============ POPULAR TANDOORI ITEMS ============ -->
+<section class="section" id="popular-tandoori" style="background:linear-gradient(180deg,var(--panel-2),var(--char));">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">Straight From The Tandoor</div>
+      <h2>Popular Tandoori Items</h2>
+      <p>Smoky, char-grilled classics fresh off the clay oven.</p>
+    </div>
+  </div>
+  <div class="rail" id="tandooriRail"></div>
+</section>
+
+<div class="grill-divider"></div>
+
+<!-- ============ FEATURED DISHES ============ -->
+<section class="section" id="featured">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">Chef's Picks</div>
+      <h2>Featured Dishes</h2>
+      <p>A curated spread from across our menu, hand-picked by the kitchen.</p>
+    </div>
+    <div class="grid" id="featuredGrid"></div>
+  </div>
+</section>
+
+<div class="grill-divider"></div>
+
+<!-- ============ EXPLORE OUR MENU ============ -->
+<section class="section" style="background:linear-gradient(180deg,var(--panel-2),var(--char));">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">Everything We Serve</div>
+      <h2>Explore Our Menu</h2>
+      <p>Jump straight to any category below.</p>
+    </div>
+    <div class="explore-grid" id="exploreGrid"></div>
+  </div>
+</section>
+
+<!-- ============ FULL MENU ============ -->
+<section class="section" id="menu">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">The Full Spread</div>
+      <h2>Our Menu</h2>
+      <p>Browse by category or search for exactly what you are craving.</p>
+    </div>
+    <div class="menu-toolbar">
+      <div class="menu-search">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        <input type="text" id="menuSearchInput" placeholder="Search for tikka, tandoori, biryani...">
+      </div>
+      <div class="result-count" id="resultCount"></div>
+    </div>
+    <div id="menuContent"></div>
+  </div>
+</section>
+
+<footer id="footer-contact">
+  <div class="foot-grid">
+    <div>
+      <div class="logo" style="margin-bottom:14px;">
+        <svg class="logo-mark" viewBox="0 0 60 60" fill="none" width="40" height="40">
+          <circle cx="30" cy="34" r="20" fill="#241812" stroke="#E8B054" stroke-width="2"/>
+          <circle cx="30" cy="34" r="13" fill="none" stroke="#E85D2C" stroke-width="1.4" opacity="0.7"/>
+        </svg>
+        <div class="logo-text">ZOYA TAWA FRY</div>
+      </div>
+      <p style="max-width:280px;">Premium tawa-fried and non-vegetarian Indian food, cooked fresh on the griddle every single day.</p>
+    </div>
+    <div>
+      <h4>Explore</h4>
+      <ul><li><a href="#bestseller-tikkas">Bestselling Tikkas</a></li><li><a href="#super-saver">Super Saver Meals</a></li><li><a href="#menu">Full Menu</a></li></ul>
+    </div>
+    <div>
+      <h4>Hours</h4>
+      <ul><li>Mon - Sun</li><li>12:00 PM - 11:30 PM</li></ul>
+    </div>
+    <div>
+      <h4>Visit</h4>
+      <ul><li>Himatnagar, Gujarat</li><li>Owner: Aynul Memon</li><li>+91 84607 68898</li><li>hello@zoyatawafry.com</li></ul>
+    </div>
+  </div>
+  <div class="foot-bottom">© 2026 ZOYA TAWA FRY. All rights reserved. Authentic Tawa Flavours. Unforgettable Taste.</div>
+</footer>
+
+<!-- ============ STICKY MOBILE CART BUTTON ============ -->
+<button class="mobile-cart-btn" id="mobileCartBtn">
+  <span class="mc-left"><span class="mc-count" id="mcCount">0</span> View Cart</span>
+  <span class="mc-right" id="mcTotal">₹0</span>
+</button>
+
+<!-- ============ TRACK ORDER FAB ============ -->
+<button class="track-fab" id="trackFab">
+  <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+  <span>Track Order</span>
+</button>
+
+<!-- ============ CART OVERLAY + DRAWER ============ -->
+<div class="overlay-bg" id="overlayBg"></div>
+<aside class="drawer" id="cartDrawer">
+  <div class="drawer-head">
+    <h3>Your Cart</h3>
+    <button class="close-btn" id="closeCart"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+  </div>
+  <div class="drawer-body" id="cartBody"></div>
+  <div class="drawer-foot" id="cartFoot"></div>
+</aside>
+
+<!-- ============ CHECKOUT MODAL ============ -->
+<div class="modal-wrap" id="checkoutModalWrap">
+  <div class="modal">
+    <h3>Checkout</h3>
+    <p class="sub">Enter your details and we will get cooking.</p>
+    <div class="field" id="f-name">
+      <label>Full Name</label>
+      <input type="text" id="custName" placeholder="e.g. Aisha Khan">
+      <span class="err">Please enter your name.</span>
+    </div>
+    <div class="field" id="f-phone">
+      <label>Phone Number</label>
+      <input type="tel" id="custPhone" placeholder="e.g. 84607 68898">
+      <span class="err">Enter a valid 10-digit phone number.</span>
+    </div>
+    <div class="field" id="f-address">
+      <label>Delivery Address</label>
+      <textarea id="custAddress" rows="3" placeholder="House no, street, area, landmark"></textarea>
+      <span class="err">Please enter your delivery address.</span>
+    </div>
+    <div class="order-note-preview" id="orderNotePreview" style="display:none;"></div>
+    <div class="order-summary-box" id="checkoutSummary"></div>
+    <button class="checkout-btn" id="placeOrderBtn">Place Order</button>
+    <button class="btn btn-ghost" style="width:100%; margin-top:10px; justify-content:center;" id="backToCartBtn">Back to Cart</button>
+  </div>
+</div>
+
+<!-- ============ CONFIRMATION / TRACKING MODAL ============ -->
+<div class="modal-wrap" id="confirmModalWrap">
+  <div class="modal">
+    <div class="confirm-icon"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></div>
+    <h3 style="text-align:center;">Order Confirmed!</h3>
+    <p class="sub" style="text-align:center;">Thanks<span id="confirmName"></span> — your tawa order is on its way to the kitchen.</p>
+    <div class="confirm-order-id" id="confirmOrderId"></div>
+    <div class="track-track">
+      <div class="track-line"><div class="track-line-fill" id="trackFill"></div></div>
+      <div class="track-steps" id="trackSteps"></div>
+    </div>
+    <div class="eta-box" id="etaBox"></div>
+    <button class="btn btn-primary" style="width:100%; justify-content:center; margin-top:26px;" id="closeConfirmBtn">Continue Browsing</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* =========================================================
+   ICONS
+   ========================================================= */
+const ICONS = {
+  soup: `<svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M4 12h16a1 1 0 0 1 1 1c0 4-3.5 7-9 7s-9-3-9-7a1 1 0 0 1 1-1z"/><path d="M8 12V8M12 12V6M16 12V8" stroke-linecap="round"/></svg>`,
+  tikka: `<svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M4 20l14-14M13 4l7 7M4 20l3-8 5 5-8 3z"/></svg>`,
+  tandoori: `<svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M6 12a6 6 0 0 1 12 0v6H6z"/><path d="M9 12v6M12 12v6M15 12v6" stroke-linecap="round"/></svg>`,
+  main: `<svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M8.5 14.5c2 2 5.5 2 7.5 0s2-5.5 0-7.5-5.5-2-7.5 0-2 5.5 0 7.5z"/><path d="M4 20l4.5-4.5" stroke-linecap="round"/></svg>`,
+  bread: `<svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><ellipse cx="12" cy="12" rx="9" ry="6"/><path d="M7 12h10M9 9.5h6M9 14.5h6" stroke-linecap="round"/></svg>`,
+  rice: `<svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M5 11h14l-1.5 8a2 2 0 0 1-2 1.7H8.5a2 2 0 0 1-2-1.7z"/><path d="M6 11c0-4 2.5-7 6-7s6 3 6 7" stroke-linecap="round"/></svg>`,
+  friedrice: `<svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M4 15c2-1 3-3 8-3s6 2 8 3" stroke-linecap="round"/><circle cx="12" cy="8" r="5"/></svg>`,
+  accompaniment: `<svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M4 10h16l-1.2 7.5A2 2 0 0 1 16.8 19H7.2a2 2 0 0 1-2-1.5z"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke-linecap="round"/></svg>`,
+  drink: `<svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M7 3h10l-1.2 16.2A2 2 0 0 1 13.8 21h-3.6a2 2 0 0 1-2-1.8z"/><path d="M6 8h12" stroke-linecap="round"/></svg>`,
+  combo: `<svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3" stroke-linecap="round"/></svg>`,
+  fire: `<svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M12 2s4 4 4 9a4 4 0 0 1-8 0c0-1 .5-2 1-3 .3 1 1 1.5 1.5 1 .5-3-1-4.5-1-7 1 1 2.5 0 2.5 0z"/></svg>`,
+  check: `<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>`,
+  prep: `<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg>`,
+  bike: `<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="18" r="3"/><circle cx="18" cy="18" r="3"/><path d="M6 18l3-9h6l3 9M9 9h5"/></svg>`,
+  bag: `<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M6 8h12l-1 12H7z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>`,
+  arrow: `<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>`
+};
+
+const GRADIENTS = {
+  soup:'linear-gradient(135deg,#3a2216,#241812)',
+  tikka:'linear-gradient(135deg,#4a1c16,#2a1210)',
+  tandoori:'linear-gradient(135deg,#4a2a12,#2a1810)',
+  main:'linear-gradient(135deg,#4a2a12,#2a1810)',
+  bread:'linear-gradient(135deg,#4a3a1c,#2a2012)',
+  rice:'linear-gradient(135deg,#3a2a12,#241a0e)',
+  friedrice:'linear-gradient(135deg,#3a2a14,#221808)',
+  accompaniment:'linear-gradient(135deg,#33261a,#201610)',
+  drink:'linear-gradient(135deg,#2c3020,#1a1d12)',
+  combo:'linear-gradient(135deg,#4a1e16,#2c1210)'
+};
+
+/* =========================================================
+   MENU DATA
+   ========================================================= */
+const CATEGORIES = [
+  {id:'superSaver', name:'Super Saver Meals', icon:'combo'},
+  {id:'soups', name:'Soups', icon:'soup'},
+  {id:'starters', name:'Non-Veg Starters', icon:'tikka'},
+  {id:'mainCourse', name:'Main Course', icon:'main'},
+  {id:'bread', name:'Bread', icon:'bread'},
+  {id:'riceBiryani', name:'Rice & Biryani', icon:'rice'},
+  {id:'friedRice', name:'Fried Rice', icon:'friedrice'},
+  {id:'accompaniments', name:'Accompaniments', icon:'accompaniment'},
+  {id:'drinks', name:'Drinks', icon:'drink'}
+];
+
+let uid = 1;
+const item = (name, desc, price, opts={}) => ({
+  id: uid++, name, desc, price, veg:false, icon:'main', badges:[], addons:null, ...opts
+});
+
+const MENU = {
+  superSaver: [
+    item('Butter Chicken Meal','Rich, creamy butter chicken served with your choice of naan or fragrant rice.',199,{icon:'combo',badges:['saver','value'],includes:['Butter Chicken','Naan or Rice']}),
+    item('Chicken Sitara Meal','Our signature Chicken Sitara curry, a house special, paired with tandoori roti and fresh salad.',199,{icon:'combo',badges:['saver','value'],includes:['Chicken Sitara','2 Tandoori Roti','Salad']}),
+    item('Mutton Bhuna Fry with 3 Roti','Slow-cooked mutton bhuna fry served with three soft tandoori roti.',199,{icon:'combo',badges:['saver','value'],includes:['Mutton Bhuna Fry','3 Roti']})
+  ],
+  soups: [
+    item('Chicken Soup','A light, comforting broth simmered with tender shredded chicken.',149,{icon:'soup'}),
+    item('Chicken Manchow Soup','Spiced chicken soup topped with crispy fried noodles.',159,{icon:'soup',badges:['popular']}),
+    item('Chicken Hot & Sour Soup','A tangy, peppery broth loaded with shredded chicken and vegetables.',159,{icon:'soup',badges:['bestseller']}),
+    item('Chicken Clear Soup','A delicate, herb-infused broth with fine shreds of chicken.',139,{icon:'soup'}),
+    item('Chicken Sweet Corn Soup','A mildly sweet, silky soup with chicken and sweet corn kernels.',149,{icon:'soup'})
+  ],
+  starters: [
+    item('Regular Tikka','Classic boneless chicken tikka marinated in yogurt and spices, char-grilled on the tandoor.',249,{icon:'tikka'}),
+    item('Regular Tandoori','Traditional bone-in chicken marinated overnight and roasted in the clay tandoor.',210,{icon:'tandoori'}),
+    item('Golden Tikka','Chicken tikka marinated in a saffron-turmeric blend for a rich golden hue and flavour.',280,{icon:'tikka'}),
+    item('Malai Tikka','Creamy, mildly spiced chicken tikka marinated in malai and cashew paste.',299,{icon:'tikka',badges:['bestseller']}),
+    item('Arabian Tikka','Chicken tikka marinated in warm Arabian spices for a bold, aromatic bite.',330,{icon:'tikka'}),
+    item('Peri Peri Tikka','Fiery peri peri marinated chicken tikka, char-grilled to smoky perfection.',360,{icon:'tikka'}),
+    item('Zafrani Tikka','Saffron and yogurt marinated chicken tikka with a subtle royal aroma.',360,{icon:'tikka'}),
+    item('Regan Juicy Tikka','Extra-juicy chicken tikka marinated in a house Regan spice blend.',399,{icon:'tikka'}),
+    item('Regan Fire Tikka','A fiery take on our Regan tikka, packed with intense chilli heat.',399,{icon:'tikka',badges:['bestseller']}),
+    item('Malai Sizzler Tikka','Rich malai chicken tikka served sizzling hot straight off the tawa.',490,{icon:'tikka',badges:['bestseller']}),
+    item('Hariyali Tikka','Chicken tikka marinated in a fresh mint and coriander green masala.',330,{icon:'tikka'}),
+    item('Creamy Tandoori','Whole chicken pieces marinated in a rich, creamy tandoori masala.',460,{icon:'tandoori',badges:['popular']}),
+    item('Pathan Tandoori','Robust, spice-heavy tandoori chicken inspired by frontier flavours.',280,{icon:'tandoori',badges:['popular']}),
+    item('Winter Tandoori','Warming, deeply spiced tandoori chicken perfect for cold evenings.',280,{icon:'tandoori'}),
+    item('Special Zoya Arabian Tandoori','Our signature whole tandoori chicken in a bold Arabian marinade.',610,{icon:'tandoori',badges:['popular','bestseller']})
+  ],
+  mainCourse: [
+    item('Butter Chicken','Tandoori chicken simmered in a rich tomato-butter gravy.',289,{icon:'main',badges:['bestseller']}),
+    item('Chicken Curry','Classic home-style chicken curry in a spiced onion-tomato base.',259,{icon:'main'}),
+    item('Chicken Masala','Chicken cooked in a thick, richly spiced masala gravy.',269,{icon:'main'}),
+    item('Chicken Handi','Chicken slow-cooked in a sealed handi with whole spices.',299,{icon:'main',badges:['popular']}),
+    item('Mutton Bhuna','Mutton slow-fried with onions and spices until deeply caramelised.',349,{icon:'main'}),
+    item('Mutton Curry','Traditional slow-cooked mutton curry in a robust spiced gravy.',369,{icon:'main',badges:['bestseller']}),
+    item('Mutton Rogan Josh','Tender mutton braised in a deep red Kashmiri chilli gravy.',389,{icon:'main'}),
+    item('Egg Masala Curry','Boiled eggs simmered in a spiced onion-tomato gravy.',189,{icon:'main'})
+  ],
+  bread: [
+    item('Roti','Soft whole wheat bread baked fresh in the tandoor.',30,{icon:'bread',veg:true}),
+    item('Butter Roti','Tandoori roti finished with a brush of melted butter.',40,{icon:'bread',veg:true}),
+    item('Naan','Classic soft leavened bread from the tandoor.',50,{icon:'bread',veg:true}),
+    item('Butter Naan','Naan brushed generously with melted butter.',60,{icon:'bread',veg:true,badges:['popular']}),
+    item('Garlic Naan','Naan topped with fresh garlic and coriander.',65,{icon:'bread',veg:true}),
+    item('Tandoori Roti','Whole wheat roti baked directly on the tandoor walls for a smoky crust.',35,{icon:'bread',veg:true})
+  ],
+  riceBiryani: [
+    item('Chicken Biryani','Basmati rice and marinated chicken slow-cooked dum style with saffron.',269,{icon:'rice',badges:['bestseller']}),
+    item('Mutton Biryani','Fragrant basmati layered with tender mutton and warm whole spices.',329,{icon:'rice',badges:['bestseller']}),
+    item('Chicken Rice','Steamed rice tossed with spiced chicken and fried onions.',229,{icon:'rice'}),
+    item('Jeera Rice','Basmati rice tempered with cumin and ghee.',129,{icon:'rice',veg:true}),
+    item('Egg Biryani','Spiced basmati rice tossed with boiled eggs and fried onions.',199,{icon:'rice'})
+  ],
+  friedRice: [
+    item('Chicken Fried Rice','Wok-tossed rice with chicken, egg, and spring onion.',219,{icon:'friedrice',badges:['popular']}),
+    item('Schezwan Chicken Fried Rice','Fiery Schezwan-style wok-fried rice loaded with chicken.',239,{icon:'friedrice'}),
+    item('Special Chicken Fried Rice','Our loaded house fried rice with chicken, egg, and vegetables.',259,{icon:'friedrice',badges:['bestseller']}),
+    item('Egg Fried Rice','Classic wok-fried rice tossed with scrambled egg.',179,{icon:'friedrice'})
+  ],
+  accompaniments: [
+    item('Onion Salad','Sliced onions with a squeeze of lemon and chaat masala.',49,{icon:'accompaniment',veg:true}),
+    item('Green Salad','Fresh cucumber, onion, tomato, and lemon.',69,{icon:'accompaniment',veg:true}),
+    item('Raita','Whisked yogurt with crisp boondi and roasted spices.',79,{icon:'accompaniment',veg:true}),
+    item('Chutney','House-made mint and coriander chutney.',35,{icon:'accompaniment',veg:true})
+  ],
+  drinks: [
+    item('Buttermilk','Chilled, spiced traditional buttermilk, the perfect cooling companion to a tawa-fried meal.',49,{icon:'drink',veg:true,badges:['popular'],addons:'Regular or Masala spice level'})
+  ]
+};
+
+/* =========================================================
+   STATE
+   ========================================================= */
+let cart = {};
+let activeCategory = 'all';
+let menuSearchTerm = '';
+let orderCounter = 4821;
+let currentOrder = null;
+let trackTimer = null;
+let orderNote = '';
+
+const allItemsFlat = () => Object.values(MENU).flat();
+const findItem = (id) => allItemsFlat().find(i => i.id === id);
+
+/* =========================================================
+   RENDER: CATEGORY NAV
+   ========================================================= */
+function selectCategory(catId){
+  activeCategory = catId;
+  document.getElementById('menuSearchInput').value = '';
+  document.getElementById('navSearchInput').value = '';
+  menuSearchTerm = '';
+  renderCatNav();
+  renderMenu();
+  document.getElementById('menu').scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function renderCatNav(){
+  const wrap = document.getElementById('catScroll');
+  let html = `<button class="cat-pill ${activeCategory==='all'?'active':''}" data-cat="all">${ICONS.fire} All</button>`;
+  CATEGORIES.forEach(c=>{
+    html += `<button class="cat-pill ${activeCategory===c.id?'active':''}" data-cat="${c.id}">${ICONS[c.icon]} ${c.name}</button>`;
+  });
+  wrap.innerHTML = html;
+  wrap.querySelectorAll('.cat-pill').forEach(btn=>{
+    btn.addEventListener('click', ()=> selectCategory(btn.dataset.cat));
+  });
+}
+
+/* =========================================================
+   RENDER: EXPLORE TILES
+   ========================================================= */
+function renderExploreTiles(){
+  const wrap = document.getElementById('exploreGrid');
+  wrap.innerHTML = CATEGORIES.map(c => `
+    <button class="explore-tile" data-cat="${c.id}">
+      <div class="et-icon">${ICONS[c.icon]}</div>
+      <div class="et-info">
+        <h4>${c.name}</h4>
+        <span>${MENU[c.id].length} item${MENU[c.id].length!==1?'s':''}</span>
+      </div>
+      ${ICONS.arrow.replace('<svg ','<svg class="et-arrow" ')}
+    </button>
+  `).join('');
+  wrap.querySelectorAll('.explore-tile').forEach(btn=>{
+    btn.addEventListener('click', ()=> selectCategory(btn.dataset.cat));
+  });
+}
+
+/* =========================================================
+   CARD BUILDER
+   ========================================================= */
+function cardHTML(it, variant=''){
+  const inCart = cart[it.id];
+  const qty = inCart ? inCart.qty : 0;
+  const badgeMap = {bestseller:'Bestseller', popular:'Popular', value:'Best Value', saver:'Super Saver'};
+  const badgeHTML = it.badges && it.badges.length
+    ? `<div class="badge-stack">${it.badges.map(b=>`<span class="badge ${b}">${badgeMap[b]}</span>`).join('')}</div>`
+    : '';
+  const vegClass = it.veg ? 'veg' : 'nonveg';
+  const media = `<div class="card-media" style="--grad:${GRADIENTS[it.icon]||GRADIENTS.main}">${badgeHTML}<div class="veg-indicator ${vegClass}"><span></span></div>${ICONS[it.icon]||ICONS.main}</div>`;
+  const includes = it.includes ? `<div class="combo-includes">${it.includes.map(x=>`<span>${x}</span>`).join('')}</div>` : '';
+  const addons = it.addons ? `<div class="card-addons">${ICONS.check.replace('stroke-width="2"','stroke-width="3"')} ${it.addons}</div>` : '';
+  const priceBlock = `<span class="price">₹${it.price}</span>`;
+  const footerControl = qty > 0
+    ? `<div class="qty-stepper" data-id="${it.id}">
+         <button class="qty-minus">−</button>
+         <span class="qty-val">${qty}</span>
+         <button class="qty-plus">+</button>
+       </div>`
+    : `<button class="add-btn" data-id="${it.id}">
+         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+         Add
+       </button>`;
+  return `<div class="card ${variant}" data-item-id="${it.id}">
+    ${media}
+    <div class="card-body">
+      <div class="card-title">${it.name}</div>
+      <div class="card-desc">${it.desc}</div>
+      ${includes}
+      ${addons}
+      <div class="card-footer">${priceBlock}${footerControl}</div>
+    </div>
+  </div>`;
+}
+
+function bindCardEvents(container){
+  container.querySelectorAll('.add-btn').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      addToCart(parseInt(btn.dataset.id));
+    });
+  });
+  container.querySelectorAll('.qty-stepper').forEach(stepper=>{
+    const id = parseInt(stepper.dataset.id);
+    stepper.querySelector('.qty-plus').addEventListener('click', ()=> changeQty(id, 1));
+    stepper.querySelector('.qty-minus').addEventListener('click', ()=> changeQty(id, -1));
+  });
+}
+
+/* =========================================================
+   RENDER: RAILS + FEATURED + SUPER SAVER
+   ========================================================= */
+function renderTikkaRail(){
+  const rail = document.getElementById('tikkaRail');
+  const items = MENU.starters.filter(i => i.icon==='tikka' && i.badges.includes('bestseller'));
+  rail.innerHTML = items.map(i => cardHTML(i)).join('');
+  bindCardEvents(rail);
+}
+function renderTandooriRail(){
+  const rail = document.getElementById('tandooriRail');
+  const items = MENU.starters.filter(i => i.icon==='tandoori' && i.badges.includes('popular'));
+  rail.innerHTML = items.map(i => cardHTML(i)).join('');
+  bindCardEvents(rail);
+}
+function renderFeatured(){
+  const grid = document.getElementById('featuredGrid');
+  const featuredNames = ['Malai Sizzler Tikka','Special Zoya Arabian Tandoori','Chicken Biryani','Butter Chicken','Mutton Rogan Josh','Special Chicken Fried Rice'];
+  const items = allItemsFlat().filter(i => featuredNames.includes(i.name));
+  grid.innerHTML = items.map(i => cardHTML(i)).join('');
+  bindCardEvents(grid);
+}
+function renderSuperSaver(){
+  const grid = document.getElementById('superSaverGrid');
+  grid.innerHTML = MENU.superSaver.map(i => cardHTML(i, 'combo-card')).join('');
+  bindCardEvents(grid);
+}
+
+/* =========================================================
+   RENDER: FULL MENU
+   ========================================================= */
+function renderMenu(){
+  const content = document.getElementById('menuContent');
+  const term = menuSearchTerm.trim().toLowerCase();
+  const resultCountEl = document.getElementById('resultCount');
+
+  if (term){
+    const results = allItemsFlat().filter(i => i.name.toLowerCase().includes(term) || i.desc.toLowerCase().includes(term));
+    resultCountEl.textContent = `${results.length} result${results.length!==1?'s':''} for "${menuSearchTerm}"`;
+    if (results.length === 0){
+      content.innerHTML = `<div class="empty-state">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        <p>No dishes match "${menuSearchTerm}". Try a different search.</p>
+      </div>`;
+      return;
+    }
+    content.innerHTML = `<div class="grid">${results.map(i=>cardHTML(i)).join('')}</div>`;
+    bindCardEvents(content);
+    return;
+  }
+
+  resultCountEl.textContent = '';
+
+  if (activeCategory === 'superSaver'){
+    content.innerHTML = `<div class="grid">${MENU.superSaver.map(i=>cardHTML(i,'combo-card')).join('')}</div>`;
+    bindCardEvents(content);
+    return;
+  }
+
+  const cats = activeCategory === 'all' ? CATEGORIES.filter(c=>c.id!=='superSaver') : CATEGORIES.filter(c=>c.id===activeCategory);
+  content.innerHTML = cats.map(c => `
+    <div class="menu-cat-block" id="block-${c.id}">
+      <div class="menu-cat-head">
+        <div class="cat-icon">${ICONS[c.icon]}</div>
+        <h3>${c.name}</h3>
+        <span class="count">${MENU[c.id].length} items</span>
+      </div>
+      <div class="grid">${MENU[c.id].map(i=>cardHTML(i)).join('')}</div>
+    </div>
+  `).join('');
+  bindCardEvents(content);
+}
+
+/* =========================================================
+   CART LOGIC
+   ========================================================= */
+function addToCart(id){
+  const it = findItem(id);
+  if (!cart[id]) cart[id] = {item: it, qty: 0};
+  cart[id].qty += 1;
+  onCartChange();
+  showToast(`${it.name} added to cart`);
+  refreshAllRenders();
+}
+function changeQty(id, delta){
+  if (!cart[id]) return;
+  cart[id].qty += delta;
+  if (cart[id].qty <= 0) delete cart[id];
+  onCartChange();
+  refreshAllRenders();
+}
+function removeFromCart(id){
+  delete cart[id];
+  onCartChange();
+  refreshAllRenders();
+}
+function refreshAllRenders(){
+  renderMenu();
+  renderTikkaRail();
+  renderTandooriRail();
+  renderFeatured();
+  renderSuperSaver();
+}
+function cartCount(){ return Object.values(cart).reduce((s,c)=>s+c.qty,0); }
+function cartSubtotal(){ return Object.values(cart).reduce((s,c)=>s+c.qty*c.item.price,0); }
+function cartTax(){ return Math.round(cartSubtotal()*0.05); }
+function cartDelivery(){ return cartSubtotal()>0 ? 25 : 0; }
+function cartTotal(){ return cartSubtotal() + cartTax() + cartDelivery(); }
+
+function onCartChange(){
+  const count = cartCount();
+  const badge = document.getElementById('cartBadge');
+  badge.style.display = count>0 ? 'flex' : 'none';
+  badge.textContent = count;
+
+  const mcBtn = document.getElementById('mobileCartBtn');
+  mcBtn.classList.toggle('show', count>0);
+  document.getElementById('mcCount').textContent = count;
+  document.getElementById('mcTotal').textContent = `₹${cartTotal()}`;
+
+  renderCartDrawer();
+}
+
+function renderCartDrawer(){
+  const body = document.getElementById('cartBody');
+  const foot = document.getElementById('cartFoot');
+  const entries = Object.values(cart);
+
+  if (entries.length === 0){
+    body.innerHTML = `<div class="cart-empty">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg>
+      <p>Your cart is empty.<br>Add something delicious from the menu.</p>
+    </div>`;
+    foot.innerHTML = '';
+    return;
+  }
+
+  body.innerHTML = entries.map(({item:it, qty}) => `
+    <div class="cart-item" data-id="${it.id}">
+      <div class="cart-item-media" style="--grad:${GRADIENTS[it.icon]||GRADIENTS.main}">${ICONS[it.icon]||ICONS.main}</div>
+      <div class="cart-item-info">
+        <div class="ci-name">${it.name}</div>
+        <div class="ci-price">₹${it.price} × ${qty} = ₹${it.price*qty}</div>
+        <div class="cart-item-actions">
+          <div class="qty-stepper" data-id="${it.id}">
+            <button class="qty-minus">−</button>
+            <span class="qty-val">${qty}</span>
+            <button class="qty-plus">+</button>
+          </div>
+          <button class="remove-link" data-id="${it.id}">Remove</button>
+        </div>
+      </div>
+    </div>
+  `).join('') + `
+    <div class="note-field">
+      <label>Special instructions (optional)</label>
+      <textarea id="cartNote" rows="2" placeholder="e.g. less spicy, no onions">${orderNote}</textarea>
+    </div>
+  `;
+
+  body.querySelectorAll('.qty-stepper').forEach(s=>{
+    const id = parseInt(s.dataset.id);
+    s.querySelector('.qty-plus').addEventListener('click', ()=>changeQty(id,1));
+    s.querySelector('.qty-minus').addEventListener('click', ()=>changeQty(id,-1));
+  });
+  body.querySelectorAll('.remove-link').forEach(btn=>{
+    btn.addEventListener('click', ()=> removeFromCart(parseInt(btn.dataset.id)));
+  });
+  const noteEl = document.getElementById('cartNote');
+  noteEl.addEventListener('input', (e)=>{ orderNote = e.target.value; });
+
+  const sub = cartSubtotal(), tax = cartTax(), delivery = cartDelivery(), total = cartTotal();
+  foot.innerHTML = `
+    <div class="summary-row"><span>Subtotal</span><span>₹${sub}</span></div>
+    <div class="summary-row"><span>Taxes (5%)</span><span>₹${tax}</span></div>
+    <div class="summary-row"><span>Delivery Fee</span><span>₹${delivery}</span></div>
+    <div class="summary-row total"><span>Total</span><span>₹${total}</span></div>
+    <button class="checkout-btn" id="proceedCheckoutBtn">Proceed to Checkout</button>
+  `;
+  document.getElementById('proceedCheckoutBtn').addEventListener('click', openCheckout);
+}
+
+/* =========================================================
+   DRAWER / MODAL TOGGLES
+   ========================================================= */
+const overlayBg = document.getElementById('overlayBg');
+const cartDrawer = document.getElementById('cartDrawer');
+const checkoutWrap = document.getElementById('checkoutModalWrap');
+const confirmWrap = document.getElementById('confirmModalWrap');
+
+function openCart(){ cartDrawer.classList.add('open'); overlayBg.classList.add('show'); }
+function closeCartFn(){ cartDrawer.classList.remove('open'); overlayBg.classList.remove('show'); }
+
+document.getElementById('cartToggle').addEventListener('click', openCart);
+document.getElementById('closeCart').addEventListener('click', closeCartFn);
+document.getElementById('mobileCartBtn').addEventListener('click', openCart);
+overlayBg.addEventListener('click', ()=>{
+  closeCartFn();
+  checkoutWrap.classList.remove('show');
+});
+
+function openCheckout(){
+  closeCartFn();
+  document.getElementById('checkoutSummary').innerHTML = `
+    <div class="summary-row"><span>Items (${cartCount()})</span><span>₹${cartSubtotal()}</span></div>
+    <div class="summary-row"><span>Taxes (5%)</span><span>₹${cartTax()}</span></div>
+    <div class="summary-row"><span>Delivery Fee</span><span>₹${cartDelivery()}</span></div>
+    <div class="summary-row total"><span>Total</span><span>₹${cartTotal()}</span></div>
+  `;
+  const notePreview = document.getElementById('orderNotePreview');
+  if (orderNote && orderNote.trim()){
+    notePreview.style.display = 'block';
+    notePreview.innerHTML = `<b>Note to kitchen:</b> ${orderNote}`;
+  } else {
+    notePreview.style.display = 'none';
+  }
+  checkoutWrap.classList.add('show');
+  overlayBg.classList.add('show');
+}
+document.getElementById('backToCartBtn').addEventListener('click', ()=>{
+  checkoutWrap.classList.remove('show');
+  openCart();
+});
+
+/* =========================================================
+   CHECKOUT VALIDATION + ORDER PLACEMENT
+   ========================================================= */
+function validateField(fieldId, isValid){
+  const f = document.getElementById(fieldId);
+  f.classList.toggle('invalid', !isValid);
+  return isValid;
+}
+document.getElementById('placeOrderBtn').addEventListener('click', ()=>{
+  const name = document.getElementById('custName').value.trim();
+  const phone = document.getElementById('custPhone').value.trim();
+  const address = document.getElementById('custAddress').value.trim();
+
+  const nameValid = name.length >= 2;
+  const phoneValid = /^\d{10}$/.test(phone.replace(/\s+/g,''));
+  const addressValid = address.length >= 8;
+
+  const v1 = validateField('f-name', nameValid);
+  const v2 = validateField('f-phone', phoneValid);
+  const v3 = validateField('f-address', addressValid);
+
+  if (!(v1 && v2 && v3)) return;
+
+  placeOrder(name, phone, address);
+});
+
+function placeOrder(name, phone, address){
+  orderCounter++;
+  currentOrder = {
+    id: 'ZTF' + orderCounter,
+    name, phone, address,
+    note: orderNote,
+    total: cartTotal(),
+    stage: 0,
+    placedAt: Date.now()
+  };
+  checkoutWrap.classList.remove('show');
+  overlayBg.classList.remove('show');
+
+  cart = {};
+  orderNote = '';
+  onCartChange();
+  refreshAllRenders();
+  document.getElementById('custName').value='';
+  document.getElementById('custPhone').value='';
+  document.getElementById('custAddress').value='';
+  ['f-name','f-phone','f-address'].forEach(id=>document.getElementById(id).classList.remove('invalid'));
+
+  showConfirmation();
+  document.getElementById('trackFab').classList.add('show');
+}
+
+/* =========================================================
+   ORDER TRACKING SIMULATION
+   ========================================================= */
+const TRACK_STAGES = [
+  {key:'received', label:'Order Received', icon:'check'},
+  {key:'preparing', label:'Preparing', icon:'prep'},
+  {key:'onway', label:'On the Way', icon:'bike'},
+  {key:'delivered', label:'Delivered', icon:'bag'}
+];
+
+function renderTrackSteps(){
+  const stepsEl = document.getElementById('trackSteps');
+  const fill = document.getElementById('trackFill');
+  const stage = currentOrder.stage;
+  stepsEl.innerHTML = TRACK_STAGES.map((s,idx)=>{
+    const done = idx < stage;
+    const active = idx === stage;
+    return `<div class="track-step ${done?'done':''} ${active?'active':''}">
+      <div class="track-dot">${ICONS[s.icon]}</div>
+      <span>${s.label}</span>
+    </div>`;
+  }).join('');
+  fill.style.width = `${(stage/(TRACK_STAGES.length-1))*100}%`;
+
+  const eta = document.getElementById('etaBox');
+  if (stage >= TRACK_STAGES.length-1){
+    eta.innerHTML = `<b>Delivered!</b> Enjoy your meal from ZOYA TAWA FRY`;
+  } else {
+    const mins = [25,18,8][stage] || 10;
+    eta.innerHTML = `Estimated delivery in <b>${mins} mins</b> · Order <b>${currentOrder.id}</b>`;
+  }
+}
+
+function showConfirmation(){
+  document.getElementById('confirmName').textContent = currentOrder.name ? `, ${currentOrder.name.split(' ')[0]}` : '';
+  document.getElementById('confirmOrderId').textContent = currentOrder.id;
+  currentOrder.stage = 0;
+  renderTrackSteps();
+  confirmWrap.classList.add('show');
+
+  if (trackTimer) clearInterval(trackTimer);
+  trackTimer = setInterval(()=>{
+    if (!currentOrder) { clearInterval(trackTimer); return; }
+    if (currentOrder.stage < TRACK_STAGES.length-1){
+      currentOrder.stage += 1;
+      renderTrackSteps();
+    } else {
+      clearInterval(trackTimer);
+    }
+  }, 6000);
+}
+
+document.getElementById('closeConfirmBtn').addEventListener('click', ()=>{
+  confirmWrap.classList.remove('show');
+});
+document.getElementById('trackFab').addEventListener('click', ()=>{
+  if (!currentOrder) return;
+  renderTrackSteps();
+  confirmWrap.classList.add('show');
+});
+
+/* =========================================================
+   SEARCH (nav + menu)
+   ========================================================= */
+const searchToggle = document.getElementById('searchToggle');
+const searchWrap = document.getElementById('searchWrap');
+const navSearchInput = document.getElementById('navSearchInput');
+searchToggle.addEventListener('click', ()=>{
+  searchWrap.classList.toggle('open');
+  if (searchWrap.classList.contains('open')) navSearchInput.focus();
+});
+navSearchInput.addEventListener('input', (e)=>{
+  menuSearchTerm = e.target.value;
+  document.getElementById('menuSearchInput').value = menuSearchTerm;
+  activeCategory = 'all';
+  renderCatNav();
+  renderMenu();
+  if (menuSearchTerm.trim()) document.getElementById('menu').scrollIntoView({behavior:'smooth'});
+});
+
+const menuSearchInput = document.getElementById('menuSearchInput');
+menuSearchInput.addEventListener('input', (e)=>{
+  menuSearchTerm = e.target.value;
+  navSearchInput.value = menuSearchTerm;
+  activeCategory = 'all';
+  renderCatNav();
+  renderMenu();
+});
+
+/* =========================================================
+   TOAST
+   ========================================================= */
+let toastTimer;
+function showToast(msg){
+  const toast = document.getElementById('toast');
+  toast.innerHTML = `${ICONS.check} ${msg}`;
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=> toast.classList.remove('show'), 2200);
+}
+
+/* =========================================================
+   EMBER PARTICLES (hero ambient motion)
+   ========================================================= */
+function spawnEmbers(){
+  const host = document.getElementById('emberHost');
+  for (let i=0;i<18;i++){
+    const e = document.createElement('div');
+    e.className = 'ember';
+    const size = 3 + Math.random()*5;
+    e.style.width = size+'px';
+    e.style.height = size+'px';
+    e.style.left = (Math.random()*100)+'%';
+    e.style.bottom = (-10-Math.random()*40)+'px';
+    e.style.setProperty('--drift', (Math.random()*60-30)+'px');
+    e.style.animationDuration = (5+Math.random()*5)+'s';
+    e.style.animationDelay = (Math.random()*6)+'s';
+    host.appendChild(e);
+  }
+}
+
+/* =========================================================
+   INIT
+   ========================================================= */
+function init(){
+  renderCatNav();
+  renderExploreTiles();
+  renderSuperSaver();
+  renderTikkaRail();
+  renderTandooriRail();
+  renderFeatured();
+  renderMenu();
+  onCartChange();
+  spawnEmbers();
+}
+init();
+</script>
+</body>
+</html>
